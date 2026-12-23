@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Feedback Form</title>
+  <!-- Link to the external CSS file -->
+  <link rel="stylesheet" href="styles/feedBackForm.css">
+</head>
+<body>
+
+  <form action="/submit-feedback" method="POST">
+    <h1>Website Feedback Form</h1>
+    <p>Fields marked with <span class="required-mark">*</span> are required.</p>
+
+    <!-- User Account & Identity -->
+    <fieldset>
+      <legend>Account Verification</legend>
+
+      <div class="form-group">
+        <label for="full-name">Full Name <span class="required-mark">*</span></label>
+        <input
+          type="text"
+          id="full-name"
+          name="fullName"
+          placeholder="e.g., Priya Sharma"
+          minlength="2"
+          maxlength="60"
+          pattern="[A-Za-z\s'-]+"
+          title="Please enter letters, spaces, hyphens, or apostrophes only."
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address <span class="required-mark">*</span></label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="you@example.com"
+          maxlength="100"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password (for verification) <span class="required-mark">*</span></label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter your account password"
+          minlength="8"
+          maxlength="64"
+          pattern="(?=.*[A-Za-z])(?=.*\d).{8,}"
+          title="Must be at least 8 characters and include both a letter and a number."
+          required
+        >
+        <span class="hint">Minimum 8 characters, including at least one letter and one number.</span>
+      </div>
+    </fieldset>
+
+    <!-- Feedback Details -->
+    <fieldset>
+      <legend>Feedback Details</legend>
+
+      <div class="form-group">
+        <label for="category">Feedback Category <span class="required-mark">*</span></label>
+        <select id="category" name="category" required>
+          <option value="" disabled>-- Choose a category --</option>
+          <option value="general" selected>General Feedback</option>
+          <option value="bug">Bug Report</option>
+          <option value="feature">Feature Request</option>
+          <option value="ui">Design / Usability</option>
+          <option value="support">Customer Support</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="comments">Comments <span class="required-mark">*</span></label>
+        <textarea
+          id="comments"
+          name="comments"
+          rows="5"
+          placeholder="Share your thoughts, issues, or suggestions..."
+          minlength="10"
+          maxlength="500"
+          required
+        ></textarea>
+        <span class="hint">Between 10 and 500 characters.</span>
+      </div>
+    </fieldset>
+
+    <!-- Contact Preferences -->
+    <fieldset>
+      <legend>Preferred Contact Method</legend>
+
+      <div class="option-group">
+        <input type="radio" id="contact-email" name="contactMethod" value="email" checked>
+        <label for="contact-email">Email</label>
+      </div>
+
+      <div class="option-group">
+        <input type="radio" id="contact-phone" name="contactMethod" value="phone">
+        <label for="contact-phone">Phone</label>
+      </div>
+
+      <div class="option-group">
+        <input type="radio" id="contact-none" name="contactMethod" value="none">
+        <label for="contact-none">No follow-up needed</label>
+      </div>
+    </fieldset>
+
+    <!-- Feature Interests -->
+    <fieldset>
+      <legend>Additional Features of Interest</legend>
+
+      <div class="option-group">
+        <input type="checkbox" id="feature-darkmode" name="features" value="dark-mode" checked>
+        <label for="feature-darkmode">Dark Mode</label>
+      </div>
+
+      <div class="option-group">
+        <input type="checkbox" id="feature-mobile" name="features" value="mobile-app">
+        <label for="feature-mobile">Mobile App</label>
+      </div>
+
+      <div class="option-group">
+        <input type="checkbox" id="feature-notifications" name="features" value="notifications">
+        <label for="feature-notifications">Push Notifications</label>
+      </div>
+
+      <div class="option-group">
+        <input type="checkbox" id="feature-api" name="features" value="api-access">
+        <label for="feature-api">API Access</label>
+      </div>
+    </fieldset>
+
+    <button type="submit">Submit Feedback</button>
+  </form>
+
+</body>
+</html>
